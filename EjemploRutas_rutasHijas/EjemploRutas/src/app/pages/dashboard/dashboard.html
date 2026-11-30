@@ -1,0 +1,155 @@
+<!-- Page dashboard, con un sidebar en el lateral izquierdo y una zona grande de navegacion -->
+<div class="db d-flex">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="db-sidebar">
+        <div class="offcanvas-lg offcanvas-start db-offcanvas h-100" tabindex="-1" id="dbSidebar"
+            aria-labelledby="dbSidebarLabel">
+
+            <!-- Cabecera solo en móvil -->
+            <div class="offcanvas-header db-offcanvas-header">
+                <a routerLink="inicio" class="db-brand text-decoration-none" id="dbSidebarLabel">
+                    <span class="db-logo">&lt;/&gt;</span>
+                    <span>nexo<span class="db-brand-accent">.dev</span></span>
+                </a>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    data-bs-target="#dbSidebar" aria-label="Cerrar menú"></button>
+            </div>
+
+            <div class="offcanvas-body db-sidebar-body">
+
+                <!-- Marca (escritorio) -->
+                <a routerLink="inicio" class="db-brand text-decoration-none d-none d-lg-flex">
+                    <span class="db-logo">&lt;/&gt;</span>
+                    <span>nexo<span class="db-brand-accent">.dev</span></span>
+                </a>
+
+                <nav class="db-nav flex-grow-1" aria-label="Navegación principal">
+                    <p class="db-nav-title">// general</p>
+                    <ul class="nav flex-column gap-1 mb-4">
+                        <li class="nav-item">
+                            <a class="db-link" routerLink="inicio" routerLinkActive="active" data-bs-dismiss="offcanvas"
+                                data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">~/</span> Inicio
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="db-link" routerLink="proyectos" routerLinkActive="active"
+                                data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">&lt;/&gt;</span> Proyectos
+                                <span class="badge db-badge ms-auto">12</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="db-link" routerLink="clientes" routerLinkActive="active"
+                                data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">&#123;&#125;</span> Clientes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="db-link" routerLink="tareas" routerLinkActive="active" data-bs-dismiss="offcanvas"
+                                data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">[ ]</span> Tareas
+                                <span class="badge db-badge db-badge-warning ms-auto">5</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <p class="db-nav-title">// equipo</p>
+                    <ul class="nav flex-column gap-1 mb-4">
+                        <li class="nav-item">
+                            <a class="db-link" routerLink="equipo" routerLinkActive="active" data-bs-dismiss="offcanvas"
+                                data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">&#64;</span> Equipo
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="db-link" routerLink="mensajes" routerLinkActive="active"
+                                data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">#</span> Mensajes
+                                <span class="db-dot-live ms-auto" aria-label="Mensajes nuevos"></span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <p class="db-nav-title">// sistema</p>
+                    <ul class="nav flex-column gap-1">
+                        <li class="nav-item">
+                            <a class="db-link" routerLink="ajustes" routerLinkActive="active"
+                                data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">$_</span> Ajustes
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Estado del despliegue -->
+                <div class="db-terminal mb-3">
+                    <div class="db-terminal-bar d-flex align-items-center gap-2 px-3 py-2">
+                        <span class="db-dot db-dot-red"></span>
+                        <span class="db-dot db-dot-yellow"></span>
+                        <span class="db-dot db-dot-green"></span>
+                        <span class="db-tab ms-2">deploy.log</span>
+                    </div>
+                    <div class="db-console">
+                        <p class="db-line db-line-success">✔ build passing</p>
+                        <p class="db-line db-line-info">v2.4.1 · hace 3 min<span class="db-cursor"
+                                aria-hidden="true"></span></p>
+                    </div>
+                </div>
+
+                <!-- Usuario -->
+                <div class="db-user d-flex align-items-center gap-3">
+                    <span class="db-avatar">AL</span>
+                    <div class="flex-grow-1 overflow-hidden">
+                        <p class="db-user-name mb-0 text-truncate">Ada Lovelace</p>
+                        <p class="db-user-role mb-0">admin</p>
+                    </div>
+                    <a routerLink="/login" class="btn btn-sm db-btn-icon" aria-label="Cerrar sesión"
+                        title="Cerrar sesión">⏻</a>
+                </div>
+
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== Zona principal ===== -->
+    <div class="db-main flex-grow-1 d-flex flex-column">
+
+        <header class="db-topbar d-flex align-items-center gap-3 px-3 px-lg-4">
+            <button class="btn db-btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#dbSidebar" aria-controls="dbSidebar" aria-label="Abrir menú">
+                ☰
+            </button>
+
+            <p class="db-path mb-0 d-none d-md-block">
+                <span class="db-prompt">$</span> cd ~/nexo-dev/<span class="db-path-current">panel</span>
+            </p>
+
+            <form class="db-search ms-auto" role="search">
+                <span class="db-search-icon" aria-hidden="true">⌕</span>
+                <input type="search" class="form-control db-input" placeholder="Buscar proyectos, clientes..."
+                    aria-label="Buscar">
+                <kbd class="db-kbd d-none d-xl-inline">Ctrl K</kbd>
+            </form>
+
+            <button type="button" class="btn db-btn-icon position-relative" aria-label="Notificaciones">
+                🔔
+                <span class="db-notif"></span>
+            </button>
+
+            <span class="db-avatar db-avatar-sm d-none d-sm-grid">AL</span>
+        </header>
+
+        <!-- Aquí se cargan las páginas hijas -->
+        <main class="db-content flex-grow-1 p-3 p-lg-4">
+            <router-outlet />
+        </main>
+
+        <footer class="db-footer d-flex flex-wrap justify-content-between gap-2 px-3 px-lg-4 py-3">
+            <span>© 2026 nexo.dev · Hecho con Angular y mucho café</span>
+            <span class="db-footer-status"><span class="db-dot-live"></span> Todos los sistemas operativos</span>
+        </footer>
+    </div>
+
+</div>

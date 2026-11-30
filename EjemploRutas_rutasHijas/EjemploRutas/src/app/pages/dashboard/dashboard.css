@@ -1,0 +1,487 @@
+/* ===== Variables (mismas que 404 y contacto) ===== */
+:host {
+    --db-bg: #0b1020;
+    --db-surface: #121a2f;
+    --db-surface-2: #0e1528;
+    --db-border: rgba(255, 255, 255, 0.08);
+    --db-text: #e6e9f2;
+    --db-muted: #8b93a7;
+    --db-primary: #7c5cff;
+    --db-accent: #22d3ee;
+    --db-error: #ff5c7a;
+    --db-success: #34d399;
+    --db-warning: #fbbf24;
+    --db-mono: "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+    --db-sidebar-width: 270px;
+    --db-topbar-height: 68px;
+
+    display: block;
+}
+
+/* ===== Layout general ===== */
+.db {
+    min-height: 100vh;
+    background: var(--db-bg);
+    color: var(--db-text);
+}
+
+/* ===== Sidebar ===== */
+.db-sidebar {
+    flex-shrink: 0;
+    width: 0;
+}
+
+@media (min-width: 992px) {
+    .db-sidebar {
+        width: var(--db-sidebar-width);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        background: var(--db-surface-2);
+        border-right: 1px solid var(--db-border);
+    }
+}
+
+/* Offcanvas en móvil */
+.db-offcanvas {
+    --bs-offcanvas-width: var(--db-sidebar-width);
+    --bs-offcanvas-bg: var(--db-surface-2);
+    --bs-offcanvas-color: var(--db-text);
+    --bs-offcanvas-border-color: var(--db-border);
+}
+
+.db-offcanvas-header {
+    border-bottom: 1px solid var(--db-border);
+}
+
+.db-sidebar-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem 1rem;
+    overflow-y: auto;
+}
+
+@media (min-width: 992px) {
+    .db-sidebar-body {
+        flex-grow: 1;
+        padding: 1.5rem 1rem;
+        overflow-y: auto !important;
+    }
+}
+
+/* Marca */
+.db-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--db-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--db-text);
+}
+
+.db-sidebar-body>.db-brand {
+    padding: 0 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.db-brand-accent {
+    color: var(--db-primary);
+}
+
+.db-logo {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.8rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--db-primary), var(--db-accent));
+    border-radius: 0.6rem;
+    box-shadow: 0 8px 20px -8px rgba(124, 92, 255, 0.8);
+}
+
+/* Navegación */
+.db-nav-title {
+    font-family: var(--db-mono);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: #4b5470;
+    padding: 0 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.db-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--db-muted);
+    text-decoration: none;
+    border-radius: 0.6rem;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.db-link:hover {
+    color: var(--db-text);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.db-link.active {
+    color: #fff;
+    background: rgba(124, 92, 255, 0.15);
+}
+
+.db-link.active::before {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--db-primary);
+    box-shadow: 0 0 12px var(--db-primary);
+}
+
+.db-link-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    font-family: var(--db-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--db-muted);
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: 0.5rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.db-link:hover .db-link-icon {
+    color: var(--db-text);
+}
+
+.db-link.active .db-link-icon {
+    color: var(--db-primary);
+    border-color: rgba(124, 92, 255, 0.4);
+    background: rgba(124, 92, 255, 0.12);
+}
+
+.db-badge {
+    font-family: var(--db-mono);
+    font-weight: 500;
+    color: var(--db-accent);
+    background: rgba(34, 211, 238, 0.12);
+}
+
+.db-badge-warning {
+    color: var(--db-warning);
+    background: rgba(251, 191, 36, 0.12);
+}
+
+.db-dot-live {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--db-success);
+    animation: db-pulse 1.8s infinite;
+}
+
+/* Mini terminal */
+.db-terminal {
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.db-terminal-bar {
+    background: var(--db-surface-2);
+    border-bottom: 1px solid var(--db-border);
+}
+
+.db-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.db-dot-red {
+    background: #ff5f57;
+}
+
+.db-dot-yellow {
+    background: #febc2e;
+}
+
+.db-dot-green {
+    background: #28c840;
+}
+
+.db-tab {
+    font-family: var(--db-mono);
+    font-size: 0.7rem;
+    color: var(--db-muted);
+}
+
+.db-console {
+    padding: 0.75rem 1rem;
+    font-family: var(--db-mono);
+    font-size: 0.75rem;
+    background: #070b16;
+}
+
+.db-line {
+    margin-bottom: 0.25rem;
+}
+
+.db-line:last-child {
+    margin-bottom: 0;
+}
+
+.db-line-success {
+    color: var(--db-success);
+}
+
+.db-line-info {
+    color: var(--db-muted);
+}
+
+.db-cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.95em;
+    margin-left: 0.3rem;
+    vertical-align: text-bottom;
+    background: var(--db-success);
+    animation: db-blink 1s steps(1) infinite;
+}
+
+/* Usuario */
+.db-user {
+    padding: 0.75rem;
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: 0.75rem;
+}
+
+.db-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-family: var(--db-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--db-primary), #c792ea);
+    border-radius: 50%;
+}
+
+.db-avatar-sm {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.75rem;
+}
+
+.db-user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.db-user-role {
+    font-family: var(--db-mono);
+    font-size: 0.75rem;
+    color: var(--db-accent);
+}
+
+/* ===== Botones de icono ===== */
+.db-btn-icon {
+    --bs-btn-color: var(--db-muted);
+    --bs-btn-border-color: var(--db-border);
+    --bs-btn-hover-color: var(--db-text);
+    --bs-btn-hover-bg: rgba(255, 255, 255, 0.06);
+    --bs-btn-hover-border-color: rgba(255, 255, 255, 0.2);
+    --bs-btn-active-color: var(--db-text);
+    --bs-btn-active-bg: rgba(124, 92, 255, 0.15);
+    --bs-btn-active-border-color: var(--db-primary);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border-radius: 0.6rem;
+    flex-shrink: 0;
+}
+
+/* ===== Topbar ===== */
+.db-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    height: var(--db-topbar-height);
+    background: rgba(11, 16, 32, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--db-border);
+}
+
+.db-path {
+    font-family: var(--db-mono);
+    font-size: 0.85rem;
+    color: var(--db-muted);
+}
+
+.db-prompt {
+    color: var(--db-primary);
+    margin-right: 0.35rem;
+}
+
+.db-path-current {
+    color: var(--db-text);
+}
+
+.db-search {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+}
+
+.db-search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--db-muted);
+    pointer-events: none;
+}
+
+.db-input {
+    height: 2.5rem;
+    padding-left: 2.4rem;
+    padding-right: 4.5rem;
+    font-size: 0.9rem;
+    color: var(--db-text);
+    background-color: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: 0.6rem;
+}
+
+.db-input::placeholder {
+    color: #4b5470;
+}
+
+.db-input:focus {
+    color: var(--db-text);
+    background-color: var(--db-surface);
+    border-color: var(--db-primary);
+    box-shadow: 0 0 0 0.25rem rgba(124, 92, 255, 0.2);
+}
+
+.db-kbd {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--db-mono);
+    font-size: 0.7rem;
+    color: var(--db-muted);
+    background: var(--db-surface-2);
+    border: 1px solid var(--db-border);
+}
+
+.db-notif {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--db-error);
+    box-shadow: 0 0 0 2px var(--db-bg);
+}
+
+/* ===== Contenido ===== */
+.db-main {
+    min-width: 0;
+    /* evita desbordes con tablas o código largo */
+    position: relative;
+}
+
+.db-content {
+    position: relative;
+}
+
+/* Rejilla sutil de fondo, igual que en las otras páginas */
+.db-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+        linear-gradient(var(--db-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--db-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 60%);
+    -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* El contenido de las páginas hijas queda por encima de la rejilla */
+.db-content>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Footer ===== */
+.db-footer {
+    font-family: var(--db-mono);
+    font-size: 0.75rem;
+    color: var(--db-muted);
+    border-top: 1px solid var(--db-border);
+}
+
+.db-footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--db-success);
+}
+
+/* ===== Animaciones ===== */
+@keyframes db-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+}
+
+@keyframes db-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .db-dot-live,
+    .db-cursor {
+        animation: none;
+    }
+}

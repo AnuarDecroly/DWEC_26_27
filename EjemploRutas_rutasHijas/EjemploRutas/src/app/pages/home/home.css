@@ -1,0 +1,295 @@
+/* ===== Variables (mismas que el resto de páginas) ===== */
+:host {
+    --hero-bg: #0b1020;
+    --hero-surface: #121a2f;
+    --hero-surface-2: #0e1528;
+    --hero-border: rgba(255, 255, 255, 0.08);
+    --hero-text: #e6e9f2;
+    --hero-muted: #8b93a7;
+    --hero-primary: #7c5cff;
+    --hero-accent: #22d3ee;
+    --hero-success: #34d399;
+    --hero-mono: "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+
+    display: block;
+}
+
+/* ===== Fondo ===== */
+.hero {
+    min-height: 100vh;
+    background: var(--hero-bg);
+    color: var(--hero-text);
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--hero-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--hero-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 70%);
+    animation: hero-grid-move 20s linear infinite;
+}
+
+.hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+    pointer-events: none;
+}
+
+.hero-glow-1 {
+    width: 650px;
+    height: 650px;
+    top: -250px;
+    left: -200px;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.35), transparent 65%);
+}
+
+.hero-glow-2 {
+    width: 550px;
+    height: 550px;
+    bottom: -200px;
+    right: -150px;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent 65%);
+}
+
+.hero-inner {
+    max-width: 56rem;
+}
+
+/* ===== Textos ===== */
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-family: var(--hero-mono);
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: var(--hero-accent);
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.hero-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hero-success);
+    animation: hero-pulse 1.8s infinite;
+}
+
+.hero-title {
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, var(--hero-primary), var(--hero-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* "IA" de magIA destacada */
+.hero-ia {
+    position: relative;
+    font-family: var(--hero-mono);
+    color: var(--hero-accent);
+    text-shadow: 0 0 24px rgba(34, 211, 238, 0.6);
+}
+
+.hero-ia::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.05em;
+    height: 0.12em;
+    border-radius: 1em;
+    background: linear-gradient(90deg, var(--hero-primary), var(--hero-accent));
+}
+
+.hero-lead {
+    color: var(--hero-muted);
+    max-width: 40rem;
+}
+
+.hero-lead code {
+    color: var(--hero-accent);
+    background: rgba(34, 211, 238, 0.08);
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.35rem;
+}
+
+/* ===== Botones ===== */
+.hero-btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--hero-primary);
+    --bs-btn-border-color: var(--hero-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #6a48f5;
+    --bs-btn-hover-border-color: #6a48f5;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #5b3be0;
+    --bs-btn-active-border-color: #5b3be0;
+    --bs-btn-focus-shadow-rgb: 124, 92, 255;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.7);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -10px rgba(124, 92, 255, 0.9);
+}
+
+.hero-btn-ghost {
+    --bs-btn-color: var(--hero-text);
+    --bs-btn-border-color: var(--hero-border);
+    --bs-btn-hover-color: var(--hero-text);
+    --bs-btn-hover-bg: rgba(255, 255, 255, 0.06);
+    --bs-btn-hover-border-color: rgba(255, 255, 255, 0.2);
+    --bs-btn-active-color: var(--hero-text);
+    --bs-btn-active-bg: rgba(255, 255, 255, 0.1);
+    font-weight: 500;
+}
+
+/* ===== Terminal de suscripción ===== */
+.hero-terminal {
+    max-width: 36rem;
+    text-align: left;
+    background: var(--hero-surface);
+    border: 1px solid var(--hero-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+.hero-terminal-bar {
+    background: var(--hero-surface-2);
+    border-bottom: 1px solid var(--hero-border);
+}
+
+.hero-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.hero-dot-red {
+    background: #ff5f57;
+}
+
+.hero-dot-yellow {
+    background: #febc2e;
+}
+
+.hero-dot-green {
+    background: #28c840;
+}
+
+.hero-tab {
+    font-family: var(--hero-mono);
+    font-size: 0.8rem;
+    color: var(--hero-text);
+    padding: 0.25rem 0.75rem;
+    background: var(--hero-surface);
+    border-radius: 0.4rem;
+}
+
+.hero-label {
+    display: block;
+    font-family: var(--hero-mono);
+    font-size: 0.85rem;
+    color: var(--hero-text);
+}
+
+.hero-prompt {
+    color: var(--hero-primary);
+    margin-right: 0.35rem;
+}
+
+.hero-input {
+    font-family: var(--hero-mono);
+    font-size: 0.9rem;
+    color: var(--hero-text);
+    background-color: #070b16;
+    border: 1px solid var(--hero-border);
+    border-radius: 0.6rem;
+    padding: 0.65rem 1rem;
+}
+
+.hero-input::placeholder {
+    color: #4b5470;
+}
+
+.hero-input:focus {
+    color: var(--hero-text);
+    background-color: #070b16;
+    border-color: var(--hero-primary);
+    box-shadow: 0 0 0 0.25rem rgba(124, 92, 255, 0.2);
+}
+
+.hero-help {
+    font-family: var(--hero-mono);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--hero-muted);
+}
+
+/* ===== Stack ===== */
+.hero-stack li {
+    font-family: var(--hero-mono);
+    font-size: 0.8rem;
+    color: var(--hero-muted);
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--hero-border);
+    border-radius: 50rem;
+    background: rgba(255, 255, 255, 0.02);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-stack li:hover {
+    color: var(--hero-text);
+    border-color: rgba(124, 92, 255, 0.5);
+}
+
+/* ===== Animaciones ===== */
+@keyframes hero-grid-move {
+    to {
+        background-position: 48px 48px;
+    }
+}
+
+@keyframes hero-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-grid,
+    .hero-status {
+        animation: none;
+    }
+
+    .hero-btn-primary:hover {
+        transform: none;
+    }
+}
