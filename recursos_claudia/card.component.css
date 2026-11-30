@@ -1,0 +1,146 @@
+/* ===== Variables (mismas que el resto de páginas) ===== */
+:host {
+  --svc-surface: #121a2f;
+  --svc-surface-2: #0e1528;
+  --svc-border: rgba(255, 255, 255, 0.08);
+  --svc-text: #e6e9f2;
+  --svc-muted: #8b93a7;
+  --svc-primary: #7c5cff;
+  --svc-accent: #22d3ee;
+  --svc-mono: "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+
+  display: block;
+  height: 100%;
+}
+
+/* ===== Tarjeta ===== */
+.svc-card {
+  position: relative;
+  overflow: hidden;
+  color: var(--svc-text);
+  background: var(--svc-surface);
+  border: 1px solid var(--svc-border);
+  border-radius: 1rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Brillo que aparece al pasar el ratón */
+.svc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(124, 92, 255, 0.18), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.svc-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(124, 92, 255, 0.5);
+  box-shadow: 0 20px 40px -20px rgba(124, 92, 255, 0.6);
+}
+
+.svc-card:hover::after {
+  opacity: 1;
+}
+
+/* Foco visible al navegar con teclado */
+.svc-card:focus-within {
+  border-color: var(--svc-primary);
+  box-shadow: 0 0 0 0.25rem rgba(124, 92, 255, 0.25);
+}
+
+/* ===== Barra tipo editor ===== */
+.svc-bar {
+  background: var(--svc-surface-2);
+  border-bottom: 1px solid var(--svc-border);
+}
+
+.svc-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.svc-dot-red { background: #ff5f57; }
+.svc-dot-yellow { background: #febc2e; }
+.svc-dot-green { background: #28c840; }
+
+.svc-tab {
+  font-family: var(--svc-mono);
+  font-size: 0.75rem;
+  color: var(--svc-muted);
+}
+
+/* ===== Contenido ===== */
+.svc-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font-family: var(--svc-mono);
+  font-weight: 700;
+  color: var(--svc-primary);
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(124, 92, 255, 0.3);
+  border-radius: 0.75rem;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.svc-card:hover .svc-icon {
+  color: #fff;
+  background: linear-gradient(135deg, var(--svc-primary), var(--svc-accent));
+}
+
+.svc-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--svc-text);
+}
+
+.svc-subtitle {
+  color: var(--svc-muted);
+  line-height: 1.6;
+}
+
+/* ===== Enlace ===== */
+.svc-link {
+  font-family: var(--svc-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--svc-accent);
+  text-decoration: none;
+}
+
+.svc-link:hover {
+  color: var(--svc-accent);
+}
+
+.svc-link:focus-visible {
+  outline: none; /* el foco lo muestra la tarjeta entera */
+}
+
+.svc-prompt {
+  color: var(--svc-primary);
+  margin-right: 0.25rem;
+}
+
+.svc-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.svc-card:hover .svc-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-card,
+  .svc-card:hover,
+  .svc-card:hover .svc-arrow {
+    transform: none;
+  }
+}

@@ -1,0 +1,23 @@
+<article class="h-100">
+  <div class="card svc-card h-100">
+
+    <div class="svc-bar d-flex align-items-center gap-2 px-3 py-2">
+      <span class="svc-dot svc-dot-red"></span>
+      <span class="svc-dot svc-dot-yellow"></span>
+      <span class="svc-dot svc-dot-green"></span>
+      <span class="svc-tab ms-2 text-truncate">servicio.ts</span>
+    </div>
+
+    <div class="card-body d-flex flex-column p-4">
+      <span class="svc-icon mb-3" aria-hidden="true">&lt;/&gt;</span>
+
+      <h3 class="svc-title mb-2">{{ miServicioProfesional.title }}</h3>
+      <p class="svc-subtitle flex-grow-1 mb-4">{{ miServicioProfesional.subtitle }}</p>
+
+      <a [routerLink]="[miServicioProfesional.url]" class="svc-link align-self-start stretched-link">
+        <span class="svc-prompt">$</span> ver-más <span class="svc-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+  </div>
+</article>

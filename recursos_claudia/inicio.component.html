@@ -1,0 +1,68 @@
+<section class="hero position-relative overflow-hidden d-flex align-items-center">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+  <div class="container position-relative py-5">
+    <div class="text-center mx-auto hero-inner">
+
+      <span class="badge rounded-pill hero-eyebrow mb-4">
+        <span class="hero-status"></span>
+        full-stack · automatización · IA
+      </span>
+
+      <h1 class="hero-title mb-4">
+        Bienvenidos a nuestra empresa de
+        <span class="hero-gradient">Desarrollo Web</span>
+        y automatización con mag<span class="hero-ia">IA</span>
+      </h1>
+
+      <p class="lead hero-lead mx-auto mb-5">
+        Ofrecemos nuestros servicios <code>full-stack</code>: del diseño de la interfaz
+        al despliegue en producción, con la IA trabajando a tu favor.
+      </p>
+
+      <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+        <a class="btn btn-lg hero-btn-primary" [routerLink]="['/servicios']">
+          Nuestros servicios <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-lg hero-btn-ghost" [routerLink]="['/contacto']">
+          Contacto
+        </a>
+      </div>
+
+      <!-- Suscripción con estilo terminal -->
+      <div class="hero-terminal mx-auto">
+        <div class="hero-terminal-bar d-flex align-items-center gap-2 px-3 py-2">
+          <span class="hero-dot hero-dot-red"></span>
+          <span class="hero-dot hero-dot-yellow"></span>
+          <span class="hero-dot hero-dot-green"></span>
+          <span class="hero-tab ms-2">newsletter.sh</span>
+        </div>
+
+        <form #suscribeForm="ngForm" (submit)="getSuscribe(suscribeForm)" class="p-3">
+          <label for="email" class="hero-label mb-2">
+            <span class="hero-prompt">$</span> subscribe --email
+          </label>
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <input type="email" name="email" id="email" class="form-control hero-input"
+                   placeholder="Introduce tu email para suscribirte" autocomplete="email" ngModel>
+            <input type="submit" value="Suscribirse" class="btn hero-btn-primary">
+          </div>
+          <p class="hero-help mb-0 mt-2">// Una vez al mes. Sin spam, prometido.</p>
+        </form>
+      </div>
+
+      <!-- Stack tecnológico -->
+      <ul class="hero-stack list-unstyled d-flex flex-wrap justify-content-center gap-2 mt-5 mb-0">
+        <li>Angular</li>
+        <li>TypeScript</li>
+        <li>Node.js</li>
+        <li>Python</li>
+        <li>SQL</li>
+        <li>IA generativa</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
