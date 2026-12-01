@@ -1,0 +1,309 @@
+/* ===== Variables (mismas que el resto de componentes) ===== */
+:host {
+    --ft-bg: #080c19;
+    --ft-surface: #121a2f;
+    --ft-surface-2: #0e1528;
+    --ft-border: rgba(255, 255, 255, 0.08);
+    --ft-text: #e6e9f2;
+    --ft-muted: #8b93a7;
+    --ft-primary: #7c5cff;
+    --ft-accent: #22d3ee;
+    --ft-success: #34d399;
+    --ft-string: #a5e844;
+    --ft-mono: "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+
+    display: block;
+}
+
+/* ===== Base ===== */
+.ft {
+    background: var(--ft-bg);
+    color: var(--ft-text);
+}
+
+/* Línea superior degradada */
+.ft-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ft-primary), var(--ft-accent), transparent);
+    opacity: 0.6;
+}
+
+.ft-glow {
+    position: absolute;
+    width: 700px;
+    height: 400px;
+    top: -250px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(124, 92, 255, 0.25), transparent 65%);
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+/* ===== Llamada a la acción ===== */
+.ft-cta {
+    padding: 2rem;
+    background: var(--ft-surface);
+    border: 1px solid var(--ft-border);
+    border-radius: 1rem;
+}
+
+.ft-comment {
+    font-family: var(--ft-mono);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ft-muted);
+}
+
+.ft-cta-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.ft-gradient {
+    background: linear-gradient(135deg, var(--ft-primary), var(--ft-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ft-btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--ft-primary);
+    --bs-btn-border-color: var(--ft-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #6a48f5;
+    --bs-btn-hover-border-color: #6a48f5;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #5b3be0;
+    --bs-btn-active-border-color: #5b3be0;
+    --bs-btn-focus-shadow-rgb: 124, 92, 255;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.7);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ft-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -10px rgba(124, 92, 255, 0.9);
+}
+
+/* ===== Marca ===== */
+.ft-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--ft-mono);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ft-text);
+}
+
+.ft-brand-accent {
+    color: var(--ft-primary);
+}
+
+.ft-logo {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.8rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ft-primary), var(--ft-accent));
+    border-radius: 0.6rem;
+    box-shadow: 0 8px 20px -8px rgba(124, 92, 255, 0.8);
+}
+
+.ft-text {
+    color: var(--ft-muted);
+    max-width: 22rem;
+    line-height: 1.7;
+}
+
+/* Mini terminal */
+.ft-terminal {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    font-family: var(--ft-mono);
+    font-size: 0.75rem;
+    background: #070b16;
+    border: 1px solid var(--ft-border);
+    border-radius: 0.6rem;
+}
+
+.ft-term-line {
+    color: var(--ft-text);
+}
+
+.ft-term-success {
+    color: var(--ft-success);
+}
+
+.ft-prompt {
+    color: var(--ft-primary);
+    margin-right: 0.35rem;
+}
+
+.ft-cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.95em;
+    margin-left: 0.3rem;
+    vertical-align: text-bottom;
+    background: var(--ft-success);
+    animation: ft-blink 1s steps(1) infinite;
+}
+
+/* ===== Columnas de enlaces ===== */
+.ft-title {
+    font-family: var(--ft-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ft-accent);
+    margin-bottom: 1rem;
+}
+
+.ft-list li+li {
+    margin-top: 0.6rem;
+}
+
+.ft-list a {
+    position: relative;
+    color: var(--ft-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.ft-list a::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    font-family: var(--ft-mono);
+    color: var(--ft-primary);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.ft-list a:hover {
+    color: var(--ft-text);
+    padding-left: 1rem;
+}
+
+.ft-list a:hover::before {
+    opacity: 1;
+}
+
+/* Contacto con formato de objeto */
+.ft-contact {
+    font-family: var(--ft-mono);
+    font-size: 0.85rem;
+}
+
+.ft-contact li+li {
+    margin-top: 0.5rem;
+}
+
+.ft-key {
+    color: #c792ea;
+    margin-right: 0.5rem;
+}
+
+.ft-contact a,
+.ft-str {
+    color: var(--ft-string);
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.ft-contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Redes sociales */
+.ft-social {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-family: var(--ft-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ft-muted);
+    text-decoration: none;
+    background: var(--ft-surface);
+    border: 1px solid var(--ft-border);
+    border-radius: 0.6rem;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ft-social:hover {
+    color: #fff;
+    border-color: var(--ft-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -10px rgba(124, 92, 255, 0.8);
+}
+
+/* ===== Barra inferior ===== */
+.ft-bottom {
+    font-family: var(--ft-mono);
+    font-size: 0.8rem;
+    color: var(--ft-muted);
+    border-top: 1px solid var(--ft-border);
+    text-align: center;
+}
+
+.ft-legal a,
+.ft-top {
+    color: var(--ft-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.ft-legal a:hover,
+.ft-top:hover {
+    color: var(--ft-text);
+}
+
+.ft-top {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--ft-border);
+    border-radius: 50rem;
+}
+
+.ft-top:hover {
+    border-color: var(--ft-primary);
+}
+
+/* Foco visible para teclado */
+.ft a:focus-visible {
+    outline: 2px solid var(--ft-primary);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+}
+
+/* ===== Animaciones ===== */
+@keyframes ft-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ft-cursor {
+        animation: none;
+    }
+
+    .ft-btn-primary:hover,
+    .ft-social:hover {
+        transform: none;
+    }
+}

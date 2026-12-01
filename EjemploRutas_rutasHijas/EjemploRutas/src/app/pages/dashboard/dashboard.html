@@ -19,29 +19,29 @@
             <div class="offcanvas-body db-sidebar-body">
 
                 <!-- Marca (escritorio) -->
-                <a routerLink="inicio" class="db-brand text-decoration-none d-none d-lg-flex">
+                <a [routerLink]="['/home']" class="db-brand text-decoration-none d-none d-lg-flex">
                     <span class="db-logo">&lt;/&gt;</span>
-                    <span>nexo<span class="db-brand-accent">.dev</span></span>
+                    <span>AnuarKode<span class="db-brand-accent">.dev</span></span>
                 </a>
 
                 <nav class="db-nav flex-grow-1" aria-label="Navegación principal">
                     <p class="db-nav-title">// general</p>
                     <ul class="nav flex-column gap-1 mb-4">
                         <li class="nav-item">
-                            <a class="db-link" routerLink="inicio" routerLinkActive="active" data-bs-dismiss="offcanvas"
-                                data-bs-target="#dbSidebar">
+                            <a class="db-link" [routerLink]="['/home']" routerLinkActive="active"
+                                data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
                                 <span class="db-link-icon">~/</span> Inicio
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="db-link" routerLink="proyectos" routerLinkActive="active"
-                                data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
-                                <span class="db-link-icon">&lt;/&gt;</span> Proyectos
+                            <a class="db-link" [routerLink]="['/dashboard/servicios-profesionales']"
+                                routerLinkActive="active" data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
+                                <span class="db-link-icon">&lt;/&gt;</span> Servicios
                                 <span class="badge db-badge ms-auto">12</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="db-link" routerLink="clientes" routerLinkActive="active"
+                            <a class="db-link" [routerLink]="['/contacto']" routerLinkActive="active"
                                 data-bs-dismiss="offcanvas" data-bs-target="#dbSidebar">
                                 <span class="db-link-icon">&#123;&#125;</span> Clientes
                             </a>
@@ -100,9 +100,9 @@
 
                 <!-- Usuario -->
                 <div class="db-user d-flex align-items-center gap-3">
-                    <span class="db-avatar">AL</span>
+                    <span class="db-avatar">AK</span>
                     <div class="flex-grow-1 overflow-hidden">
-                        <p class="db-user-name mb-0 text-truncate">Ada Lovelace</p>
+                        <p class="db-user-name mb-0 text-truncate">Anuar Khan</p>
                         <p class="db-user-role mb-0">admin</p>
                     </div>
                     <a routerLink="/login" class="btn btn-sm db-btn-icon" aria-label="Cerrar sesión"
@@ -138,7 +138,7 @@
                 <span class="db-notif"></span>
             </button>
 
-            <span class="db-avatar db-avatar-sm d-none d-sm-grid">AL</span>
+            <span class="db-avatar db-avatar-sm d-none d-sm-grid">AK</span>
         </header>
 
         <!-- Aquí se cargan las páginas hijas -->
@@ -147,7 +147,7 @@
         </main>
 
         <footer class="db-footer d-flex flex-wrap justify-content-between gap-2 px-3 px-lg-4 py-3">
-            <span>© 2026 nexo.dev · Hecho con Angular y mucho café</span>
+            <span>© 2026 AnuarKode · Hecho con Angular y mucho café</span>
             <span class="db-footer-status"><span class="db-dot-live"></span> Todos los sistemas operativos</span>
         </footer>
     </div>

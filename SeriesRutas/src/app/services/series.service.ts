@@ -29,10 +29,39 @@ export class SeriesService {
     }
 
     //metodos para insertar
+    insertSerie(serie: Iseries) : void {
+        if (!this.arrSeries().includes(serie) && serie != null) {
+            serie.id = this.id;
+            serie._id = crypto.randomUUID();
+            this.arrSeries.update(lista => [...lista, serie]);
+            this.id++;
+        }
+    }
 
     //metodo para actualizar
+    updateSerie(serie: Iseries) : void {
+        let i = this.arrSeries().findIndex(s => s.id == serie.id);
+        serie._id = this.arrSeries()[i]._id;
+
+        this.arrSeries.update(lista => [...lista.filter(s => s._id !== serie._id), serie]);
+
+    }
+    
 
     //metodo para obtener serie por _id
+    getSerieById(_id: string): Iseries | undefined {
+        return this.arrSeries().find(s => s._id === _id);
+    }
+
+    //Filtros
+    getSeriesByFilters(filtro: any): Iseries[] {
+        if (filtro.name == "" && filtro.category == "") {
+            return this.arrSeries();
+        }
+        return this.arrSeries().filter(s => s.channel === filtro.channel
+            && s.rating >= filtro.raiting
+        );
+    }
 
 
 

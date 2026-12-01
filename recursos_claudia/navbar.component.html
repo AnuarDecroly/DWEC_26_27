@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-dark nb sticky-top">
+  <div class="container">
+
+    <!-- Marca -->
+    <a class="navbar-brand nb-brand" [routerLink]="['/home']">
+      <span class="nb-logo">&lt;/&gt;</span>
+      <span>nexo<span class="nb-brand-accent">.dev</span></span>
+    </a>
+
+    <!-- Botón móvil -->
+    <button class="navbar-toggler nb-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+      <span class="nb-toggler-bar"></span>
+      <span class="nb-toggler-bar"></span>
+      <span class="nb-toggler-bar"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 nb-nav">
+        <li class="nav-item">
+          <a class="nav-link nb-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+             [routerLink]="['/dashboard']">
+            <span class="nb-index">01.</span> Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nb-link" routerLinkActive="active"
+             [routerLink]="['/dashboard/servicios-profesionales']">
+            <span class="nb-index">02.</span> Servicios profesionales
+          </a>
+        </li>
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+          <a class="btn nb-btn" routerLinkActive="active" [routerLink]="['/contacto']">
+            <span class="nb-prompt">$</span> contacto
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>

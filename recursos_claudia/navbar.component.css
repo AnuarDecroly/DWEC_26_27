@@ -1,0 +1,220 @@
+/* ===== Variables (mismas que el resto de componentes) ===== */
+:host {
+  --nb-bg: rgba(11, 16, 32, 0.8);
+  --nb-surface: #121a2f;
+  --nb-border: rgba(255, 255, 255, 0.08);
+  --nb-text: #e6e9f2;
+  --nb-muted: #8b93a7;
+  --nb-primary: #7c5cff;
+  --nb-accent: #22d3ee;
+  --nb-mono: "JetBrains Mono", "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+/* ===== Barra ===== */
+.nb {
+  padding-block: 0.85rem;
+  background: var(--nb-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--nb-border);
+}
+
+/* Línea degradada inferior */
+.nb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--nb-primary), var(--nb-accent), transparent);
+  opacity: 0.5;
+}
+
+/* ===== Marca ===== */
+.nb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--nb-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--nb-text);
+}
+
+.nb-brand:hover,
+.nb-brand:focus {
+  color: var(--nb-text);
+}
+
+.nb-brand-accent {
+  color: var(--nb-primary);
+}
+
+.nb-logo {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.8rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--nb-primary), var(--nb-accent));
+  border-radius: 0.6rem;
+  box-shadow: 0 8px 20px -8px rgba(124, 92, 255, 0.8);
+  transition: transform 0.3s ease;
+}
+
+.nb-brand:hover .nb-logo {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+/* ===== Enlaces ===== */
+.nb-link {
+  position: relative;
+  padding: 0.5rem 0.9rem !important;
+  font-weight: 500;
+  color: var(--nb-muted) !important;
+  border-radius: 0.6rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nb-link:hover {
+  color: var(--nb-text) !important;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nb-link.active {
+  color: #fff !important;
+}
+
+/* Subrayado del enlace activo (escritorio) */
+@media (min-width: 992px) {
+  .nb-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: -0.95rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--nb-primary), var(--nb-accent));
+    box-shadow: 0 0 12px var(--nb-primary);
+  }
+}
+
+/* Indicador del enlace activo (móvil) */
+@media (max-width: 991.98px) {
+  .nb-link.active {
+    background: rgba(124, 92, 255, 0.15);
+  }
+}
+
+.nb-index {
+  font-family: var(--nb-mono);
+  font-size: 0.75rem;
+  color: var(--nb-primary);
+  margin-right: 0.25rem;
+}
+
+/* ===== Botón de contacto ===== */
+.nb-btn {
+  --bs-btn-color: var(--nb-text);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: rgba(124, 92, 255, 0.5);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--nb-primary);
+  --bs-btn-hover-border-color: var(--nb-primary);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #5b3be0;
+  --bs-btn-active-border-color: #5b3be0;
+  --bs-btn-focus-shadow-rgb: 124, 92, 255;
+  font-family: var(--nb-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.6rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nb-btn:hover,
+.nb-btn.active {
+  color: #fff;
+  background: var(--nb-primary);
+  border-color: var(--nb-primary);
+  box-shadow: 0 10px 25px -10px rgba(124, 92, 255, 0.8);
+}
+
+.nb-prompt {
+  color: var(--nb-accent);
+  margin-right: 0.25rem;
+}
+
+.nb-btn:hover .nb-prompt,
+.nb-btn.active .nb-prompt {
+  color: #fff;
+}
+
+/* ===== Botón hamburguesa ===== */
+.nb-toggler {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--nb-border);
+  border-radius: 0.6rem;
+}
+
+.nb-toggler:focus {
+  box-shadow: 0 0 0 0.25rem rgba(124, 92, 255, 0.25);
+}
+
+.nb-toggler-bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nb-text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Se convierte en una X al abrir */
+.nb-toggler[aria-expanded="true"] .nb-toggler-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nb-toggler[aria-expanded="true"] .nb-toggler-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nb-toggler[aria-expanded="true"] .nb-toggler-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== Menú desplegado en móvil ===== */
+@media (max-width: 991.98px) {
+  .nb-nav {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: var(--nb-surface);
+    border: 1px solid var(--nb-border);
+    border-radius: 0.85rem;
+  }
+
+  .nb-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-logo,
+  .nb-toggler-bar {
+    transition: none;
+  }
+}
