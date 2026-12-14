@@ -10,6 +10,12 @@ export class SeriesService {
     private baseUrl: string = 'https://peticiones.online/api/series';
 
 
+        getAllProducts(page: number) {
+            return this.httpClient.get<Iseries[]>(`${this.baseUrl}?page=${page}`);
+        //?page=2
+    }
+
+
     getAllSeries(): Observable<Iseries[]> {
         return this.httpClient.get<Iseries[]>(this.baseUrl); //Observable
     }
